@@ -14,14 +14,15 @@ import org.junit.Assume;
  * them at a barrier, runs the task, and collects errors. Threads that hang past {@link #TIMEOUT_MS}
  * trigger a failure with diagnostic info.
  *
- * <p>Tests are skipped unless exhaustiveness >= 5 (pass {@code -DICU.exhaustive=5} to Maven).
+ * <p>Tests that use {@link #runConcurrent} are skipped unless exhaustiveness >= 5 (pass {@code
+ * -DICU.exhaustive=5} to Maven). Subclasses can also have quick tests that always run.
  */
 public abstract class ConcurrencyTest extends CoreTestFmwk {
 
     protected static final int THREAD_COUNT = 16;
     protected static final int ITERATIONS = 2_000;
     private static final long TIMEOUT_MS = 30_000;
-    private static final int MIN_EXHAUSTIVENESS = 5;
+    protected static final int MIN_EXHAUSTIVENESS = 5;
 
     @FunctionalInterface
     protected interface ConcurrentTask {
